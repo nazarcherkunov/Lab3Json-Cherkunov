@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab3Json.MainPage"
+             Title="Лабораторна робота №3 — Диспетчер JSON">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="15" RowSpacing="10">
+
+        <!-- Кнопки дій -->
+        <HorizontalStackLayout Grid.Row="0" Spacing="8">
+            <Button Text="Відкрити JSON" Clicked="OpenJson_Clicked" />
+            <Button Text="Зберегти JSON" Clicked="SaveJson_Clicked" BackgroundColor="#2E7D32" TextColor="White" />
+            <Button Text="Додати" Clicked="Add_Clicked" BackgroundColor="#6A1B9A" TextColor="White" />
+            <Button Text="Редагувати" Clicked="Edit_Clicked" BackgroundColor="#EF6C00" TextColor="White" />
+            <Button Text="Видалити" Clicked="Delete_Clicked" BackgroundColor="#C62828" TextColor="White" />
+            <Button Text="Про програму" Clicked="About_Clicked" />
+        </HorizontalStackLayout>
+
+        <!-- Шлях до файла -->
+        <Label x:Name="fileLabel" Grid.Row="1" Text="Файл: не вибрано" FontSize="12" TextColor="Gray" />
+
+        <!-- 3 критерії пошуку (LINQ) -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,*,*,Auto,Auto" ColumnSpacing="8">
+            <Entry x:Name="titleEntry" Grid.Column="0" Placeholder="Пошук за назвою..." />
+            <Entry x:Name="authorEntry" Grid.Column="1" Placeholder="Пошук за автором..." />
+            <Entry x:Name="categoryEntry" Grid.Column="2" Placeholder="Пошук за категорією..." />
+            <Button Grid.Column="3" Text="Знайти (LINQ)" Clicked="Search_Clicked" BackgroundColor="#00695C" TextColor="White" />
+            <Button Grid.Column="4" Text="Скинути" Clicked="Reset_Clicked" BackgroundColor="#555555" TextColor="White" />
+        </Grid>
+
+        <!-- Таблиця (Grid) -->
+        <Border Grid.Row="3" Stroke="#CCCCCC" StrokeThickness="1" Padding="8">
+            <ScrollView>
+                <Grid x:Name="booksGrid" ColumnSpacing="4" RowSpacing="4" />
+            </ScrollView>
+        </Border>
+
+    </Grid>
+</ContentPage>
